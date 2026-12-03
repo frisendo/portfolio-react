@@ -1,0 +1,10 @@
+# Los decks son HTML autocontenido y sus bloques <div class="code"> dependen
+# del whitespace literal: si Prettier los reindenta, rompe la geometría de las
+# diapositivas. Los ejemplos de otro módulo son solo lectura.
+docs/slides/
+docs/ejemplos-slides/
+
+# Generado: no se formatea lo que no se escribe a mano.
+node_modules/
+dist/
+package-lock.json

@@ -1,0 +1,15 @@
+# Fallback de SPA. Este archivo vive en `public/`, que es el directorio de
+# estáticos de Vite: su contenido se copia tal cual a `dist/` sin pasar por el
+# bundler, así que Netlify lo encuentra en la raíz del sitio publicado.
+#
+# Por qué hace falta: el build genera un único `index.html`. Cualquier otra ruta
+# (/proyectos, /contacto…) no existe como archivo en el servidor, así que
+# recargar la página ahí — o entrar por un enlace directo — devuelve un 404.
+# Esta regla dice: sirve `index.html` para todo lo que no sea un archivo real, y
+# deja que el enrutado lo resuelva React en el navegador.
+#
+# Por qué 200 y no 301: un 301 es una redirección de verdad, cambiaría la URL de
+# la barra a `/` y el cliente perdería la ruta que pedía. El 200 es una
+# reescritura: el servidor responde con el contenido de `index.html` manteniendo
+# la URL original intacta.
+/*  /index.html  200

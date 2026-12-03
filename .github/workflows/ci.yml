@@ -1,0 +1,73 @@
+# CI — comprueba que cada cambio del portfolio sigue compilando.
+# Se ejecuta en los servidores de GitHub, no en tu máquina: si pasa aquí, pasa
+# en limpio, sin tu node_modules ni tu caché de Vite tapando un problema.
+name: CI
+
+# Cuándo se ejecuta. Con estos dos disparadores cada commit se comprueba una
+# sola vez: mientras trabajas en una rama lo valida su pull request, y cuando
+# ese PR se mergea, el push a `main` lo valida ya integrado.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # `verify` es el identificador del job; lo que se ve en GitHub es su `name`.
+  verify:
+    name: Lint, tipos y build
+    # `runs-on` es la máquina que GitHub arranca para este job: una máquina
+    # virtual nueva y vacía en cada ejecución. Ubuntu es la más rápida y la que
+    # menos minutos consume del plan.
+    runs-on: ubuntu-latest
+
+    steps:
+      # La máquina llega vacía: sin este paso no hay código que comprobar.
+      # `uses` trae una acción publicada; la referencia `@v7` es la etiqueta del
+      # major, así que recibes sus parches sin cambiar el YAML.
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Preparar Node
+        uses: actions/setup-node@v7
+        with:
+          # Alineado con el `@types/node` (^24) del package.json, que es la
+          # línea LTS actual. Si más adelante añades un `.nvmrc`, cámbialo por
+          # `node-version-file` y deja de tener la versión escrita en dos sitios.
+          node-version: '24'
+          # Guarda la caché de descargas de npm (~/.npm) al terminar y la
+          # restaura si `package-lock.json` no ha cambiado. Ojo: cachea las
+          # descargas, no `node_modules` — `npm ci` sigue instalando, pero sin
+          # bajar nada de la red. Es una línea, y es la diferencia entre un
+          # pipeline de tres minutos y uno de treinta segundos.
+          # (`setup-node` la activa por su cuenta si el package.json declara
+          # `packageManager`; el nuestro no lo hace, así que se pide a mano.)
+          cache: 'npm'
+
+      # `npm ci` borra node_modules e instala exactamente las versiones que fija
+      # `package-lock.json`. `npm install` puede resolver versiones más nuevas y
+      # reescribir el lock: en CI eso significa comprobar unas dependencias
+      # distintas de las que tienes tú en local. Además es bastante más rápido.
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # `npm run build` es `tsc -b && vite build`: comprueba los tipos de todo
+      # el proyecto y solo si están bien empaqueta a dist/. Así que este paso ya
+      # cubre los dos últimos del pipeline clásico (tipos y build).
+      #
+      # Falta a propósito el `npx tsc --noEmit` que aparece en casi todos los
+      # ejemplos de CI, por dos razones:
+      #   1. Sería redundante: `tsc -b` ya comprueba los tipos, y los dos
+      #      tsconfig del proyecto llevan `noEmit: true`, así que no emiten nada.
+      #   2. Y aquí, encima, no comprobaría nada. El `tsconfig.json` de la raíz
+      #      es un archivo solución (`files: []` + `references`) y sin `-b` tsc
+      #      no entra en los proyectos referenciados: `npx tsc --noEmit
+      #      --listFiles` no imprime ni un archivo y sale con código 0. Un check
+      #      en verde que no ha mirado el código es peor que no tenerlo.
+      # Si tu build no comprobase tipos (un bundler que solo transpila, por
+      # ejemplo), el paso separado sí haría falta, y sería `npx tsc -b`.
+      - name: Comprobar tipos y construir
+        run: npm run build

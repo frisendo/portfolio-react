@@ -1,0 +1,34 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+# Aquí caen `.env.local` y sus variantes (`.env.development.local`…): los valores
+# reales de cada equipo. La plantilla versionada es `.env.example`.
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Capturas del verificador de slides
+docs/slides/.capturas
+
+# Material docente del curso: guión, currículum, planes y slides. Vive en el
+# disco de quien imparte las clases, pero no se versiona — el repositorio es el
+# proyecto, no el temario.
+docs/

@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* El modo oscuro de la Clase 03 es una clase en el `<html>`. Esta línea es la
+   que hace que las variantes `dark:` de los componentes de shadcn miren ahí. */
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   Sistema de diseño — papel cálido, tinta y bermellón.
+   Los mismos valores que usan las presentaciones del módulo (docs/PROYECTO.md §7).
+
+   En Tailwind v4 no hay `tailwind.config.js`: el tema se declara aquí, en CSS.
+   El prefijo de cada token decide qué utilidades se generan:
+     --color-*  → bg-paper, text-ink, border-rule-hard…
+     --font-*   → font-serif, font-sans, font-mono
+     --shadow-* → shadow-hard
+   ============================================================================ */
+@theme {
+  /* Tipografía: serif para titulares, grotesca para el cuerpo, mono para datos */
+  --font-serif: 'Bitter', Georgia, serif;
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Color — modo claro, el modo por defecto */
+  --color-paper: #f6f2e9; /* fondo */
+  --color-paper-2: #fffdf8; /* superficies elevadas */
+  --color-ink: #17130f; /* texto principal */
+  --color-ink-soft: #4a4038; /* texto secundario */
+  --color-rule: #ddd4c4; /* separadores suaves */
+  --color-rule-hard: #9a8b70; /* bordes y sombras duras */
+  --color-red: #b3341f; /* acento primario */
+  --color-blue: #1b3a5c; /* acento secundario */
+  --color-code-bg: #201a15; /* fondo de bloques de código */
+  --color-code-fg: #f0e8dc;
+
+  /* Sombra dura desplazada: en este sistema no hay sombras difusas */
+  --shadow-hard: 10px 10px 0 var(--color-rule-hard);
+  --shadow-hard-sm: 6px 6px 0 var(--color-rule-hard);
+}
+
+/* Modo oscuro. Se activa con la clase `dark` en <html>, que pone el estado de la
+   interfaz. Aquí solo se redefinen los tokens: ningún componente sabe en qué
+   tema está, porque todos usan los mismos nombres de color. */
+.dark {
+  --color-paper: #16130f;
+  --color-paper-2: #1f1b15;
+  --color-ink: #f4efe4;
+  --color-ink-soft: #b3a794;
+  --color-rule: #322c24;
+  --color-rule-hard: #574d3f;
+  --color-red: #ff6b4a; /* bermellón aclarado para mantener el contraste */
+  --color-blue: #8fbcdb;
+  --color-code-bg: #0e0c0a;
+
+  color-scheme: dark;
+}
+
+/* ============================================================================
+   Traducción del vocabulario de shadcn al sistema de diseño.
+
+   Los componentes copiados en `src/components/ui/` no hablan de papel ni de
+   tinta: hablan de `--background`, `--primary`, `--border`. Aquí se dice qué es
+   cada una de esas cosas en este proyecto.
+
+   Se declara una sola vez, no dos: como los valores apuntan a los tokens y el
+   bloque `.dark` de arriba redefine esos tokens, el modo oscuro sale gratis.
+
+   El `init` de shadcn deja aquí su paleta gris y su tipografía. Se sustituye a
+   propósito: el componente es tuyo desde el momento en que lo copias.
+   ============================================================================ */
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+
+  --card: var(--color-paper-2);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-2);
+  --popover-foreground: var(--color-ink);
+
+  --primary: var(--color-red);
+  --primary-foreground: var(--color-paper-2);
+  --secondary: var(--color-rule);
+  --secondary-foreground: var(--color-ink);
+
+  --muted: var(--color-rule);
+  --muted-foreground: var(--color-ink-soft);
+  --accent: var(--color-rule);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-red);
+
+  --border: var(--color-rule-hard);
+  --input: var(--color-rule-hard);
+  --ring: var(--color-blue);
+
+  /* Esquinas rectas: este sistema no tiene bordes redondeados. Un solo valor
+     apaga los `rounded-*` de los ocho componentes a la vez. */
+  --radius: 0rem;
+}
+
+/* Las variables anteriores son CSS a secas. Este bloque es el que las convierte
+   en utilidades de Tailwind (`bg-background`, `text-primary`, `border-border`),
+   que es lo que usan los componentes de shadcn. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+}
+
+@layer base {
+  /* El nav es fijo: sin esto, un enlace a una sección la deja debajo de él. */
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Bitter va siempre en peso 700: sus remates rectos aguantan el cuerpo
+     grande sin apelmazarse (docs/PROYECTO.md §7). */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+
+  /* El color de borde por defecto que dan por hecho los componentes de shadcn
+     cuando escriben `border` sin decir de qué color. */
+  * {
+    border-color: var(--color-rule-hard);
+  }
+}

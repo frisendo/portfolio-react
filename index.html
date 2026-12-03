@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio de Javier de Frutos: proyectos, habilidades y contacto."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400..900;1,400..900&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Javier de Frutos — Portfolio</title>
+  </head>
+  <body>
+    <!--
+      Formulario para Netlify Forms. Netlify descubre los formularios escaneando
+      el HTML estático que sale del build, y el formulario real de contacto lo
+      pinta React en tiempo de ejecución: en el HTML no hay ni un <form>, así que
+      Netlify no encontraría nada que registrar.
+
+      Esta copia oculta es la que Netlify lee en el despliegue. Tiene que declarar
+      el mismo `name` y los mismos campos que el formulario de
+      src/components/sections/Contact.tsx, porque los envíos llegan etiquetados
+      con `form-name="contact"` y Netlify descarta los campos que no ha registrado.
+      `netlify-honeypot` nombra el campo trampa: si viene relleno, es un bot.
+    -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

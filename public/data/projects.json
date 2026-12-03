@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ia-maker",
+    "title": "IA Maker",
+    "year": 2026,
+    "status": "live",
+    "tech": ["HTML", "CSS", "Tailwind CSS", "JavaScript", "GitHub Pages"],
+    "summary": {
+      "es": "Mi primera landing page personal: HTML semántico, Tailwind CSS y despliegue en GitHub Pages con CI.",
+      "en": "My first personal landing page: semantic HTML, Tailwind CSS and GitHub Pages deployment with CI."
+    },
+    "description": {
+      "es": "Landing page personal construida como primer proyecto del máster. HTML semántico, Tailwind CSS y JavaScript para el menú móvil accesible, con despliegue automático en GitHub Pages desde GitHub Actions.",
+      "en": "Personal landing page built as my first master's project. Semantic HTML, Tailwind CSS and JavaScript for the accessible mobile menu, with automatic deployment to GitHub Pages via GitHub Actions."
+    },
+    "repoUrl": "https://github.com/frisendo/ia-maker",
+    "liveUrl": "https://frisendo.github.io/ia-maker/"
+  },
+  {
+    "id": "weather-app",
+    "title": "App del tiempo",
+    "year": 2026,
+    "status": "live",
+    "tech": ["JavaScript", "Vite", "OpenWeatherMap API", "Netlify"],
+    "summary": {
+      "es": "App que consume la API de OpenWeatherMap y muestra el tiempo actual de cualquier ciudad, con geolocalización y manejo de errores.",
+      "en": "App consuming the OpenWeatherMap API that shows the current weather for any city, with geolocation and error handling."
+    },
+    "description": {
+      "es": "Aplicación del tiempo desarrollada como primer contacto con el consumo de APIs externas: búsqueda de cualquier ciudad, geolocalización del navegador, manejo de errores HTTP (401, 404, 429 y fallos de red) y despliegue en Netlify con la API key protegida mediante variables de entorno.",
+      "en": "Weather app developed as a first contact with external API consumption: search for any city, browser geolocation, HTTP error handling (401, 404, 429 and network failures) and Netlify deployment with the API key protected through environment variables."
+    },
+    "repoUrl": "https://github.com/frisendo/weather-app",
+    "liveUrl": "https://frisendo-weather-app-663.netlify.app",
+    "detail": {
+      "role": {
+        "es": "Diseño y desarrollo completo",
+        "en": "Design and full development"
+      },
+      "thesis": {
+        "es": "Un primer contacto real con el consumo de APIs externas desde el navegador.",
+        "en": "A first real contact with consuming external APIs from the browser."
+      },
+      "thesisNote": {
+        "es": "Sin frameworks: JavaScript vanilla para entender la base antes de pasar a React.",
+        "en": "No frameworks: vanilla JavaScript to understand the foundation before moving to React."
+      },
+      "stack": [
+        {
+          "name": "JavaScript",
+          "note": {
+            "es": "fetch con async/await y manejo de errores HTTP",
+            "en": "fetch with async/await and HTTP error handling"
+          }
+        },
+        {
+          "name": "Vite",
+          "note": {
+            "es": "Entorno de desarrollo y build de producción",
+            "en": "Dev server and production build"
+          }
+        },
+        {
+          "name": "OpenWeatherMap API",
+          "note": {
+            "es": "Datos del tiempo en tiempo real",
+            "en": "Real-time weather data"
+          }
+        }
+      ],
+      "features": {
+        "es": [
+          "Búsqueda del tiempo de cualquier ciudad",
+          "Geolocalización con el botón 📍",
+          "Manejo de errores: 401, 404, 429 y fallos de red",
+          "API key protegida con variables de entorno y .gitignore"
+        ],
+        "en": [
+          "Weather search for any city",
+          "Geolocation with the 📍 button",
+          "Error handling: 401, 404, 429 and network failures",
+          "API key protected with environment variables and .gitignore"
+        ]
+      },
+      "learnings": {
+        "es": "Variables de entorno con Vite, estados de interfaz (carga, error, éxito) y despliegue continuo en Netlify.",
+        "en": "Environment variables with Vite, interface states (loading, error, success) and continuous deployment on Netlify."
+      }
+    }
+  },
+  {
+    "id": "portfolio",
+    "title": "Este portfolio",
+    "year": 2026,
+    "status": "wip",
+    "tech": ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand"],
+    "summary": {
+      "es": "Portfolio interactivo con React y TypeScript: navegación por secciones, estado global con Zustand y despliegue en Netlify.",
+      "en": "Interactive portfolio with React and TypeScript: section navigation, global state with Zustand and Netlify deployment."
+    },
+    "description": {
+      "es": "La evolución de mi landing page: SPA construida con React 19 y TypeScript, navegación entre secciones sin recargar, tema claro/oscuro e idioma es/en gestionados con Zustand y persistencia en localStorage, datos de proyectos servidos como JSON y consumidos con TanStack Query.",
+      "en": "The evolution of my landing page: SPA built with React 19 and TypeScript, section navigation without reloads, light/dark theme and es/en language managed with Zustand and localStorage persistence, project data served as JSON and consumed with TanStack Query."
+    },
+    "repoUrl": "https://github.com/frisendo/portfolio-react"
+  }
+]

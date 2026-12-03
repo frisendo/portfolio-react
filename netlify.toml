@@ -1,0 +1,13 @@
+# Configuración de Netlify. Vive en la raíz del repositorio y se lee en cada
+# despliegue: lo que ponga aquí gana a lo que esté configurado en el panel web,
+# así que la fuente de verdad del build está versionada con el código.
+
+[build]
+  # El comando que Netlify ejecuta para construir el sitio. Es el mismo
+  # `npm run build` del package.json (tsc -b && vite build): si el build falla
+  # en local, falla aquí.
+  command = "npm run build"
+
+  # La carpeta que Netlify publica una vez terminado el build. Vite escribe el
+  # resultado en `dist/`, y ahí dentro va también todo lo que había en `public/`.
+  publish = "dist"
